@@ -1,11 +1,10 @@
 using UnityEngine;
 using System;
 using UnityEngine.InputSystem;
-using UnityEngine.EventSystems;
-using UnityEngine.InputSystem.UI;
+using Unity.Netcode;
 
 [RequireComponent(typeof(PlayerInput))]
-public class PlayerInputHandler : MonoBehaviour
+public class PlayerInputHandler : NetworkBehaviour
 {
     private PlayerInput input;
 
@@ -16,6 +15,11 @@ public class PlayerInputHandler : MonoBehaviour
     void Awake()
     {
         input = GetComponent<PlayerInput>();
+    }
+
+    public override void OnNetworkSpawn()
+    {
+        input.enabled = IsOwner;
     }
 
     public void OnMove(InputAction.CallbackContext context)

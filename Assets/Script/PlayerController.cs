@@ -1,9 +1,10 @@
+using Unity.Cinemachine;
+using Unity.Netcode;
 using UnityEngine;
-using UnityEngine.InputSystem.Controls;
 
 [RequireComponent(typeof(CharacterController))]
 [RequireComponent(typeof(PlayerInputHandler))]
-public class PlayerController : MonoBehaviour
+public class PlayerController : NetworkBehaviour
 {
     [SerializeField] private float moveSpeed = 5f;
     [SerializeField] private float runSpeed = 10f;
@@ -20,11 +21,13 @@ public class PlayerController : MonoBehaviour
     private Vector2 lookInput;
 
     private CharacterController charController;
+    private CinemachineCamera cam;
 
     void Awake()
     {
         inputHandler = GetComponent<PlayerInputHandler>();
         charController = GetComponent<CharacterController>();
+        cam = GetComponentInChildren<CinemachineCamera>();
     }
 
     void OnEnable()
@@ -39,10 +42,17 @@ public class PlayerController : MonoBehaviour
         inputHandler.OnRunInput -= SetRunInput;
     }
 
-    void Start() => Cursor.lockState = CursorLockMode.Locked;
+    public override void OnNetworkSpawn()
+    {
+        Cursor.lockState = CursorLockMode.Locked;
+        cam.enabled = IsOwner;
+    }
 
     void Update()
     {
+        if (!IsOwner)
+            return;
+            
         HandleMovement();
     }
 

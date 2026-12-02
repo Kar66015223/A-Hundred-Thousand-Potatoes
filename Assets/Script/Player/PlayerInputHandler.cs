@@ -9,7 +9,6 @@ public class PlayerInputHandler : NetworkBehaviour
     private PlayerInput input;
 
     public event Action<Vector2> OnMoveInput;
-    public event Action<Vector2> OnLookInput;
     public event Action<bool> OnRunInput;
 
     void Awake()
@@ -24,9 +23,6 @@ public class PlayerInputHandler : NetworkBehaviour
 
     public void OnMove(InputAction.CallbackContext context)
         => OnMoveInput?.Invoke(context.ReadValue<Vector2>());
-
-    public void OnLook(InputAction.CallbackContext context)
-        => OnLookInput?.Invoke(context.ReadValue<Vector2>());
 
     public void OnRun(InputAction.CallbackContext context) => HoldInput(context, OnRunInput);
     

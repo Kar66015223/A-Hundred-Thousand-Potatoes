@@ -18,16 +18,16 @@ public class PlayerController : NetworkBehaviour
     private float verticalVelocity;
     private float gravity = -19.62f;
 
-    private Vector2 lookInput;
-
     private CharacterController charController;
     private CinemachineCamera cam;
+    private CinemachinePanTilt panTilt;
 
     void Awake()
     {
         inputHandler = GetComponent<PlayerInputHandler>();
         charController = GetComponent<CharacterController>();
         cam = GetComponentInChildren<CinemachineCamera>();
+        panTilt = GetComponentInChildren<CinemachinePanTilt>();
     }
 
     void OnEnable()
@@ -52,7 +52,8 @@ public class PlayerController : NetworkBehaviour
     {
         if (!IsOwner)
             return;
-            
+
+        HandleRotation();
         HandleMovement();
     }
 
@@ -78,11 +79,9 @@ public class PlayerController : NetworkBehaviour
 
     private void HandleRotation()
     {
-        // transform.Rotate(Vector3.up * lookInput.x)
+        transform.rotation = Quaternion.Euler(0f, panTilt.PanAxis.Value, 0f);
     }
 
     private void SetMoveInput(Vector2 input) => moveInput = input;
     private void SetRunInput(bool input) => isRunning = input;
-
-    private void SetLookInput(Vector2 input) => lookInput = input;
 }

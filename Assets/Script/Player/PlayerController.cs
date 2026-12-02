@@ -22,30 +22,40 @@ public class PlayerController : NetworkBehaviour
     private CinemachineCamera cam;
     private CinemachinePanTilt panTilt;
 
+    private InteractHandler interactHandler;
+
     void Awake()
     {
         inputHandler = GetComponent<PlayerInputHandler>();
         charController = GetComponent<CharacterController>();
+
         cam = GetComponentInChildren<CinemachineCamera>();
         panTilt = GetComponentInChildren<CinemachinePanTilt>();
+
+        interactHandler = GetComponent<InteractHandler>();
     }
 
     void OnEnable()
     {
         inputHandler.OnMoveInput += SetMoveInput;
         inputHandler.OnRunInput += SetRunInput;
+        inputHandler.OnInteractInput += HandleInteract;
     }
 
     void OnDisable()
     {
         inputHandler.OnMoveInput -= SetMoveInput;
         inputHandler.OnRunInput -= SetRunInput;
+        inputHandler.OnInteractInput -= HandleInteract;
     }
 
     public override void OnNetworkSpawn()
     {
         Cursor.lockState = CursorLockMode.Locked;
         cam.enabled = IsOwner;
+
+        if (IsOwner)
+            panTilt.PanAxis.Value = transform.eulerAngles.y;
     }
 
     void Update()
@@ -84,4 +94,5 @@ public class PlayerController : NetworkBehaviour
 
     private void SetMoveInput(Vector2 input) => moveInput = input;
     private void SetRunInput(bool input) => isRunning = input;
+    private void HandleInteract() => interactHandler.PerformInteract();
 }

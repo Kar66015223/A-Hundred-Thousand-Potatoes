@@ -2,6 +2,7 @@ using UnityEngine;
 using System;
 using UnityEngine.InputSystem;
 using Unity.Netcode;
+using UnityEngine.Rendering;
 
 [RequireComponent(typeof(PlayerInput))]
 public class PlayerInputHandler : NetworkBehaviour
@@ -10,6 +11,7 @@ public class PlayerInputHandler : NetworkBehaviour
 
     public event Action<Vector2> OnMoveInput;
     public event Action<bool> OnRunInput;
+    public event Action OnInteractInput;
 
     void Awake()
     {
@@ -25,6 +27,12 @@ public class PlayerInputHandler : NetworkBehaviour
         => OnMoveInput?.Invoke(context.ReadValue<Vector2>());
 
     public void OnRun(InputAction.CallbackContext context) => HoldInput(context, OnRunInput);
+
+    public void OnInteract(InputAction.CallbackContext context)
+    {
+        if (context.performed)
+            OnInteractInput?.Invoke();
+    }
     
     private static void HoldInput(InputAction.CallbackContext context, Action<bool> handler)
     {

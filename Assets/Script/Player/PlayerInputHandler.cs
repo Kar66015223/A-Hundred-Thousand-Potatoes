@@ -13,6 +13,10 @@ public class PlayerInputHandler : NetworkBehaviour
     public event Action<bool> OnRunInput;
     public event Action OnInteractInput;
 
+    public event Action<bool> OnAttackInput;
+    public event Action OnReloadInput;
+    public event Action<int> OnSelectSlotInput;
+
     void Awake()
     {
         input = GetComponent<PlayerInput>();
@@ -32,6 +36,32 @@ public class PlayerInputHandler : NetworkBehaviour
     {
         if (context.performed)
             OnInteractInput?.Invoke();
+    }
+
+    public void OnAttack(InputAction.CallbackContext context)
+    {
+        if (context.performed)
+            OnAttackInput?.Invoke(true);
+        else if (context.canceled)
+            OnAttackInput?.Invoke(false);
+    }
+
+    public void OnReload(InputAction.CallbackContext context)
+    {
+        if (context.performed)
+            OnReloadInput?.Invoke();
+    }
+
+    public void OnPrevious(InputAction.CallbackContext context)
+    {
+        if (context.performed)
+            OnSelectSlotInput?.Invoke(0);
+    }
+
+    public void OnNext(InputAction.CallbackContext context)
+    {
+        if (context.performed)
+            OnSelectSlotInput?.Invoke(1);
     }
     
     private static void HoldInput(InputAction.CallbackContext context, Action<bool> handler)

@@ -9,9 +9,6 @@ public class InteractHandler : MonoBehaviour
 
     public void PerformInteract()
     {
-        if(detector.curInteractable != null)
-        {
-            detector.curInteractable.Interact(gameObject);
-        }
+        detector.curInteractable?.Interact(gameObject);
     }
 }

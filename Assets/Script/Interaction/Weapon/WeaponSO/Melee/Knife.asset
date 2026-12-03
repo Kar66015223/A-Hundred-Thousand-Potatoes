@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8519f71599bb98e41a0f0fbef4a4a095, type: 3}
+  m_Name: Knife
+  m_EditorClassIdentifier: Assembly-CSharp::MeleeWeaponData
+  weaponName: Knife
+  damage: 0
+  heldModelPrefab: {fileID: 1177850710094186048, guid: d2b808dc4912b3842aea60c6a40f06ce, type: 3}
+  range: 2
+  angle: 120
+  attackCooldown: 0.5
+  enemyMask:
+    serializedVersion: 2
+    m_Bits: 0

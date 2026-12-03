@@ -2,6 +2,7 @@ using UnityEngine;
 using TMPro;
 using Unity.Netcode;
 
+[RequireComponent(typeof(NetworkObject))]
 public class WeaponPickup : MonoBehaviour, IInteractable
 {
     [SerializeField] private WeaponData data;

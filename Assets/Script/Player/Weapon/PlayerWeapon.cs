@@ -18,7 +18,6 @@ public class PlayerWeapon : NetworkBehaviour
     private readonly WeaponInstance[] instance = new WeaponInstance[SlotCount];
 
     private PlayerInputHandler inputHandler;
-    private Transform aim;
     private bool attackHeld;
     private GameObject heldModel;
 
@@ -48,8 +47,6 @@ public class PlayerWeapon : NetworkBehaviour
     {
         slotIds.OnListChanged += OnSlotsChanged;
         equippedSlot.OnValueChanged += OnEquippedChanged;
-        if (IsOwner)
-            aim = Camera.main.transform;
 
         Refresh();
     }
@@ -66,8 +63,10 @@ public class PlayerWeapon : NetworkBehaviour
             return;
 
         Equipped.Tick();
+
+        Camera cam = Camera.main;
         if (attackHeld && Equipped.TryAttack())
-            AttackRpc(equippedSlot.Value, aim.position, aim.forward);
+            AttackRpc(equippedSlot.Value, cam.transform.position, cam.transform.forward);
     }
 
     private void SetAttackInput(bool input) => attackHeld = input;
@@ -111,7 +110,7 @@ public class PlayerWeapon : NetworkBehaviour
             slot = equippedSlot.Value;
 
         slotIds[slot] = id;
-        pickupObj.Despawn();
+        // pickupObj.Despawn();
     }
 
     private void OnSlotsChanged(NetworkListEvent<int> change) => Refresh();

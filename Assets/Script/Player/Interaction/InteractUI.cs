@@ -20,7 +20,7 @@ public class InteractUI : MonoBehaviour
     
     private void ToggleOutline(IInteractable target, bool state)
     {
-        if (target == null || target.Owner == null)
+        if (target == null)
             return;
 
         Outline outline = target.Owner.GetComponentInChildren<Outline>();

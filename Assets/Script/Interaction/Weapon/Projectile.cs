@@ -24,7 +24,7 @@ public class Projectile : NetworkBehaviour
         if (!IsServer || !IsSpawned)
             return;
 
-        velocity += Vector3.down * gravity * Time.fixedDeltaTime;
+        velocity += gravity * Time.fixedDeltaTime * Vector3.down;
         Vector3 step = velocity * Time.fixedDeltaTime;
 
         if (Physics.SphereCast(transform.position, radius, step.normalized, out RaycastHit hit, step.magnitude, hitMask))

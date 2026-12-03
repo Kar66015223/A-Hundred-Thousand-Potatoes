@@ -1,6 +1,7 @@
 using Unity.Cinemachine;
 using Unity.Netcode;
 using UnityEngine;
+using Unity.Netcode.Components;
 
 [RequireComponent(typeof(CharacterController))]
 [RequireComponent(typeof(PlayerInputHandler))]
@@ -11,13 +12,15 @@ public class PlayerController : NetworkBehaviour
 
     private bool isRunning;
 
-    private PlayerInputHandler inputHandler;
 
     private Vector2 moveInput;
     private Vector3 moveDir;
     private float verticalVelocity;
     private float gravity = -19.62f;
 
+    private NetworkTransform netTransform;
+
+    private PlayerInputHandler inputHandler;
     private CharacterController charController;
     private CinemachineCamera cam;
     private CinemachinePanTilt panTilt;
@@ -26,6 +29,8 @@ public class PlayerController : NetworkBehaviour
 
     void Awake()
     {
+        netTransform = GetComponent<NetworkTransform>();
+        
         inputHandler = GetComponent<PlayerInputHandler>();
         charController = GetComponent<CharacterController>();
 
@@ -65,6 +70,16 @@ public class PlayerController : NetworkBehaviour
 
         HandleRotation();
         HandleMovement();
+    }
+
+    [Rpc(SendTo.Owner)]
+    public void TeleportRpc(Vector3 position, Quaternion rotation)
+    {
+        charController.enabled = false;
+        netTransform.Teleport(position, rotation, transform.localScale);
+        charController.enabled = true;
+        panTilt.PanAxis.Value = rotation.eulerAngles.y;
+        verticalVelocity = 0f;
     }
 
     private void HandleMovement()

@@ -1,5 +1,4 @@
 using Unity.Netcode;
-using Unity.VisualScripting;
 using UnityEngine;
 
 public class PlayerSpawner : MonoBehaviour
@@ -34,13 +33,17 @@ public class PlayerSpawner : MonoBehaviour
 
     private void SpawnPlayer(ulong clientId)
     {
-        if (NetworkManager.Singleton.ConnectedClients[clientId].PlayerObject != null)
-            return;
-
         Transform point = spawnPoints[nextSpawnIndex % spawnPoints.Length];
         nextSpawnIndex++;
 
+        NetworkObject existing = NetworkManager.Singleton.ConnectedClients[clientId].PlayerObject;
+        if(existing != null)
+        {
+            existing.GetComponent<PlayerController>().TeleportRpc(point.position, point.rotation);
+            return;
+        }
+
         NetworkObject player = Instantiate(playerPrefab, point.position, point.rotation);
-        player.SpawnAsPlayerObject(clientId, destroyWithScene: true);
+        player.SpawnAsPlayerObject(clientId, destroyWithScene: false);
     }
 }

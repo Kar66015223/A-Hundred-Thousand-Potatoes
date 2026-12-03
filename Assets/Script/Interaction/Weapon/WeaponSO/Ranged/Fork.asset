@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5f021a1ce3926b84ea0c091b7eebf808, type: 3}
+  m_Name: Fork
+  m_EditorClassIdentifier: Assembly-CSharp::RangedWeaponData
+  weaponName: Fork
+  damage: 0
+  heldModelPrefab: {fileID: 1177850710094186048, guid: c8c18bcfa4fcfdc46af4803e7b10a6eb, type: 3}
+  fireRate: 5
+  magazineSize: 12
+  startingReserveAmmo: 48
+  reloadTime: 1.5
+  projectilePrefab: {fileID: 8042949984628768429, guid: 92b36ff7d8c899544807b08c700cc10d, type: 3}
+  projectileSpeed: 30
+  projectileGravity: 0
